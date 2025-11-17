@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#2563eb" rx="64"/>
+
+  <!-- Calendar icon -->
+  <g transform="translate(128, 128)">
+    <!-- Calendar body -->
+    <rect x="0" y="40" width="256" height="216" rx="16" fill="white"/>
+
+    <!-- Calendar header -->
+    <rect x="0" y="40" width="256" height="56" rx="16" fill="#1d4ed8"/>
+    <rect x="0" y="72" width="256" height="24" fill="#1d4ed8"/>
+
+    <!-- Calendar rings -->
+    <rect x="48" y="16" width="16" height="48" rx="8" fill="white"/>
+    <rect x="192" y="16" width="16" height="48" rx="8" fill="white"/>
+
+    <!-- Calendar grid dots -->
+    <circle cx="48" cy="136" r="8" fill="#2563eb"/>
+    <circle cx="96" cy="136" r="8" fill="#2563eb"/>
+    <circle cx="144" cy="136" r="8" fill="#2563eb"/>
+    <circle cx="192" cy="136" r="8" fill="#2563eb"/>
+
+    <circle cx="48" cy="176" r="8" fill="#2563eb"/>
+    <circle cx="96" cy="176" r="8" fill="#2563eb"/>
+    <circle cx="144" cy="176" r="8" fill="#2563eb"/>
+    <circle cx="192" cy="176" r="8" fill="#2563eb"/>
+
+    <circle cx="48" cy="216" r="8" fill="#2563eb"/>
+    <circle cx="96" cy="216" r="8" fill="#ef4444"/>
+    <circle cx="144" cy="216" r="8" fill="#2563eb"/>
+  </g>
+</svg>

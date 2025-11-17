@@ -1,0 +1,17 @@
+{
+  "name": "agenda-frontend",
+  "version": "1.0.0",
+  "description": "Progressive Web App for school agenda management",
+  "scripts": {
+    "generate-icons": "npx pwa-asset-generator logo.svg icons --icon-only --background '#2563eb' --favicon",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "pwa",
+    "agenda",
+    "school",
+    "calendar"
+  ],
+  "author": "",
+  "license": "ISC"
+}

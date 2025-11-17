@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Login - Agenda App</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/icons/icon-192x192.png">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h1 class="login-title">Agenda App</h1>
+
+      <div id="offlineAlert" class="alert alert-warning hidden">
+        Sie sind offline. Die Anmeldung ist nur online möglich.
+      </div>
+
+      <div id="errorAlert" class="alert alert-error hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username" class="form-label">Benutzername</label>
+          <input
+            type="text"
+            id="username"
+            class="form-input"
+            required
+            autocomplete="username"
+            autofocus
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Passwort</label>
+          <input
+            type="password"
+            id="password"
+            class="form-input"
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Anmelden
+        </button>
+      </form>
+
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <button id="themeToggle" class="btn-icon" title="Theme wechseln">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Check if already logged in
+    if (Auth.isAuthenticated()) {
+      window.location.href = '/index.html';
+    }
+
+    // Theme handling
+    const theme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    updateThemeIcon();
+
+    function updateThemeIcon() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      document.getElementById('themeIcon').textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon();
+    });
+
+    // Check online status
+    function updateOnlineStatus() {
+      if (!navigator.onLine) {
+        document.getElementById('offlineAlert').classList.remove('hidden');
+      } else {
+        document.getElementById('offlineAlert').classList.add('hidden');
+      }
+    }
+
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+
+    // Login form handling
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorAlert = document.getElementById('errorAlert');
+
+      errorAlert.classList.add('hidden');
+
+      if (!username || !password) {
+        errorAlert.textContent = 'Bitte füllen Sie alle Felder aus.';
+        errorAlert.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird angemeldet...';
+
+        await Auth.login(username, password);
+        window.location.href = '/index.html';
+      } catch (error) {
+        errorAlert.textContent = error.message || 'Anmeldung fehlgeschlagen. Bitte überprüfen Sie Ihre Anmeldedaten.';
+        errorAlert.classList.remove('hidden');
+
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Anmelden';
+      }
+    });
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js')
+        .catch(err => console.error('Service Worker registration failed:', err));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Schulagenda - Hausaufgaben und Termine verwalten">
+  <title>Agenda App</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/icons/icon-192x192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">Agenda</h1>
+
+      <div class="header-actions">
+        <div id="offlineIndicator" class="alert alert-warning hidden" style="margin: 0; padding: 0.5rem 0.75rem;">
+          Offline - Daten könnten veraltet sein
+        </div>
+
+        <div class="user-info" id="userInfo">
+          <span>Lädt...</span>
+        </div>
+
+        <button id="toggleDeletedBtn" class="btn btn-secondary btn-small hidden">
+          Gelöschte anzeigen
+        </button>
+
+        <button id="themeToggle" class="btn-icon" title="Theme wechseln">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <a href="/admin.html" class="btn btn-secondary btn-small" id="adminLink">
+          Admin
+        </a>
+
+        <button id="logoutBtn" class="btn btn-secondary btn-small">
+          Abmelden
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Week Navigation -->
+    <div class="week-nav">
+      <div class="week-nav-controls">
+        <div class="week-buttons">
+          <button id="prevWeekBtn" class="btn btn-secondary">← Zurück</button>
+          <button id="currentWeekBtn" class="btn btn-primary">Heute</button>
+          <button id="nextWeekBtn" class="btn btn-secondary">Vor →</button>
+        </div>
+
+        <div class="week-info" id="weekInfo">
+          KW -- - Lädt...
+        </div>
+
+        <div class="week-buttons">
+          <button id="datePickerBtn" class="btn btn-secondary">Datum wählen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Filter -->
+    <div class="group-filter">
+      <div class="group-filter-title">Gruppen filtern</div>
+      <div class="group-chips" id="groupChips">
+        <div class="spinner" style="margin: 0;"></div>
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar" id="calendar">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- Entry Modal -->
+  <div id="entryModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Neuer Eintrag</h2>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+
+      <form id="entryForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="entryTitle" class="form-label">Titel *</label>
+            <input
+              type="text"
+              id="entryTitle"
+              class="form-input"
+              required
+              placeholder="z.B. Mathe Hausaufgaben"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="entryDescription" class="form-label">Beschreibung</label>
+            <textarea
+              id="entryDescription"
+              class="form-input"
+              placeholder="Zusätzliche Details (optional)"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="entryDate" class="form-label">Datum *</label>
+            <input
+              type="date"
+              id="entryDate"
+              class="form-input"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="entryType" class="form-label">Typ *</label>
+            <select id="entryType" class="form-input" required>
+              <option value="HOMEWORK">Hausaufgabe</option>
+              <option value="EXAM">Prüfung</option>
+              <option value="EVENT">Ereignis</option>
+              <option value="REMINDER">Erinnerung</option>
+              <option value="OTHER">Sonstiges</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="entryGroup" class="form-label">Gruppe *</label>
+            <select id="entryGroup" class="form-input" required>
+              <option value="">Lädt...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="deleteEntryBtn" class="btn btn-danger hidden">
+            Löschen
+          </button>
+          <button type="button" class="btn btn-secondary" data-close-modal>
+            Abbrechen
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Speichern
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app.js"></script>
+
+  <script>
+    // Hide admin link for students and teachers
+    if (!Auth.hasAnyRole(['PRINCIPAL', 'ADMIN'])) {
+      document.getElementById('adminLink')?.classList.add('hidden');
+    }
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(registration => {
+          console.log('Service Worker registered:', registration);
+        })
+        .catch(err => {
+          console.error('Service Worker registration failed:', err);
+        });
+    }
+  </script>
+</body>
+</html>

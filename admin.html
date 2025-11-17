@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Admin - Agenda App</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/png" href="/icons/icon-192x192.png">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">Admin Panel</h1>
+
+      <div class="header-actions">
+        <div class="user-info" id="userInfo">
+          <span>Lädt...</span>
+        </div>
+
+        <button id="themeToggle" class="btn-icon" title="Theme wechseln">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <a href="/index.html" class="btn btn-secondary btn-small">
+          Zur Agenda
+        </a>
+
+        <button id="logoutBtn" class="btn btn-secondary btn-small">
+          Abmelden
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="admin-container">
+    <!-- Users Section -->
+    <div class="admin-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 class="admin-section-title" style="margin: 0;">Benutzerverwaltung</h2>
+        <button id="createUserBtn" class="btn btn-primary">
+          + Neuer Benutzer
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Benutzername</th>
+              <th>Rolle</th>
+              <th>Erstellt am</th>
+              <th>Aktionen</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr>
+              <td colspan="4" class="text-center">
+                <div class="spinner"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Groups Section -->
+    <div class="admin-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 class="admin-section-title" style="margin: 0;">Gruppenverwaltung</h2>
+        <button id="createGroupBtn" class="btn btn-primary">
+          + Neue Gruppe
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Gruppenname</th>
+              <th>Mitglieder</th>
+              <th>Erstellt am</th>
+              <th>Aktionen</th>
+            </tr>
+          </thead>
+          <tbody id="groupsTableBody">
+            <tr>
+              <td colspan="4" class="text-center">
+                <div class="spinner"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- User Modal -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="userModalTitle">Neuer Benutzer</h2>
+        <button class="modal-close" data-close-user-modal>&times;</button>
+      </div>
+
+      <form id="userForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="userUsername" class="form-label">Benutzername *</label>
+            <input
+              type="text"
+              id="userUsername"
+              class="form-input"
+              required
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="form-group" id="userPasswordGroup">
+            <label for="userPassword" class="form-label">Passwort *</label>
+            <input
+              type="password"
+              id="userPassword"
+              class="form-input"
+              autocomplete="new-password"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="userRole" class="form-label">Rolle *</label>
+            <select id="userRole" class="form-input" required>
+              <option value="STUDENT">Student</option>
+              <option value="TEACHER">Lehrer</option>
+              <option value="PRINCIPAL">Schulleitung</option>
+              <option value="ADMIN">Administrator</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-user-modal>
+            Abbrechen
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Speichern
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Group Modal -->
+  <div id="groupModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="groupModalTitle">Neue Gruppe</h2>
+        <button class="modal-close" data-close-group-modal>&times;</button>
+      </div>
+
+      <form id="groupForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="groupName" class="form-label">Gruppenname *</label>
+            <input
+              type="text"
+              id="groupName"
+              class="form-input"
+              required
+              placeholder="z.B. Klasse 10A"
+            >
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-group-modal>
+            Abbrechen
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Speichern
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Members Management Modal -->
+  <div id="membersModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="membersModalTitle">Mitglieder verwalten</h2>
+        <button class="modal-close" data-close-members-modal>&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem;">Aktuelle Mitglieder</h3>
+        <div id="membersList" style="margin-bottom: 1.5rem;">
+          <div class="spinner"></div>
+        </div>
+
+        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem;">Mitglied hinzufügen</h3>
+        <div style="display: flex; gap: 0.5rem;">
+          <select id="addMemberSelect" class="form-input" style="flex: 1;">
+            <option value="">Lädt...</option>
+          </select>
+          <button id="addMemberBtn" class="btn btn-primary">
+            Hinzufügen
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-members-modal>
+          Schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
